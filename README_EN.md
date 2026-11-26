@@ -1,13 +1,11 @@
-# SheerID Auto-Verification Telegram Bot
+# Unpacked Verify
 
-![Stars](https://img.shields.io/github/stars/PastKing/tgbot-verify?style=social)
-![Forks](https://img.shields.io/github/forks/PastKing/tgbot-verify?style=social)
-![Issues](https://img.shields.io/github/issues/PastKing/tgbot-verify)
-![License](https://img.shields.io/github/license/PastKing/tgbot-verify)
+![Stars](https://img.shields.io/github/stars/amasun/unpacked-verify?style=social)
+![Forks](https://img.shields.io/github/forks/amasun/unpacked-verify?style=social)
+![Issues](https://img.shields.io/github/issues/amasun/unpacked-verify)
+![License](https://img.shields.io/github/license/amasun/unpacked-verify)
 
-> 🤖 Automated SheerID Student/Teacher Verification Telegram Bot
->
-> Based on [@auto_sheerid_bot](https://t.me/auto_sheerid_bot) GGBond's legacy code with improvements
+> 🔓 **Unpacked Verify**: Transparent, auditable, self-hosted SheerID automated verification Telegram bot — stripped of black-box wrappers.
 
 [简体中文](README.md) | [繁體中文](README_TW.md) | English
 
@@ -15,7 +13,9 @@
 
 ## 📋 Overview
 
-A Python-based Telegram bot that automates SheerID student/teacher identity verification for multiple platforms. The bot automatically generates identity information, creates verification documents, and submits them to the SheerID platform, significantly simplifying the verification process.
+**Unpacked Verify** is a self-hosted Python Telegram bot that unpacks and exposes the entire SheerID student/teacher identity verification workflow. Instead of relying on opaque black-box bots or closed wrappers, every stage—identity profile generation, verification document rendering (PNG/PDF), SheerID API submission, concurrency control, and user/points management—is open, inspectable, and customizable.
+
+Deploy it on your own server or local machine to retain full control over configuration, data, and verification logic.
 
 ### 🎯 Supported Services
 
@@ -27,16 +27,17 @@ A Python-based Telegram bot that automates SheerID student/teacher identity veri
 | `/verify4` | Bolt.new Teacher | Teacher | ✅ Complete |
 | `/verify5` | YouTube Premium Student | Student | ⚠️ In Progress |
 
-> **⚠️ Before Use**: The `programId` in each module's `config.py` may need periodic updates. If verification keeps failing, please update accordingly. See the Configuration section below.
+> **⚠️ Before Use**: The `programId` in each module's `config.py` may change periodically. If verification keeps failing, inspect and update the corresponding `config.py`. See the Configuration section below.
 
 ### ✨ Key Features
 
-- 🚀 **Automated Process**: One-click info generation, document creation, and submission
-- 🎨 **Smart Generation**: Auto-generates student/teacher ID PNG images
-- 💰 **Points System**: Check-ins, invitations, and redemption codes
-- 🔐 **Secure & Reliable**: MySQL database with environment variable configuration
-- ⚡ **Concurrency Control**: Intelligent management of concurrent requests for stability
-- 👥 **Admin Features**: Complete user and points management system
+- 🔓 **Transparent Pipeline**: Unpacked end-to-end verification flow with clear, inspectable generation and submission logic
+- 🚀 **One-Click Automation**: Submit a URL containing `verificationId` to automate profile generation, document creation, and submission
+- 🎨 **Local Document Rendering**: Generates student/teacher ID PNG and PDF documents automatically
+- 💰 **Built-in Points System**: Daily check-ins, referral invites, redemption keys, and admin balance controls
+- 🔐 **Self-Hosted & Private**: MySQL persistence with `.env`-based configuration
+- ⚡ **Concurrency Control**: Manages concurrent verification tasks to keep execution stable
+- 👥 **Admin Tooling**: User blocking/unblocking, blacklist inspection, key generation, and broadcast messaging
 
 ---
 
@@ -47,7 +48,7 @@ A Python-based Telegram bot that automates SheerID student/teacher identity veri
 - **Database**: MySQL 5.7+
 - **Browser Automation**: Playwright
 - **HTTP Client**: httpx
-- **Image Processing**: Pillow, reportlab, xhtml2pdf
+- **Image & Document Processing**: Pillow, reportlab, xhtml2pdf
 - **Environment Management**: python-dotenv
 
 ---
@@ -57,8 +58,8 @@ A Python-based Telegram bot that automates SheerID student/teacher identity veri
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/PastKing/tgbot-verify.git
-cd tgbot-verify
+git clone https://github.com/amasun/unpacked-verify.git
+cd unpacked-verify
 ```
 
 ### 2. Install Dependencies
@@ -70,7 +71,7 @@ playwright install chromium
 
 ### 3. Configure Environment Variables
 
-Copy `env.example` to `.env` and fill in the configuration:
+Copy `env.example` to `.env` and fill in your settings:
 
 ```env
 BOT_TOKEN=your_bot_token_here
@@ -105,8 +106,8 @@ docker-compose logs -f
 Manual build:
 
 ```bash
-docker build -t tgbot-verify .
-docker run -d --name tgbot-verify --env-file .env -v $(pwd)/logs:/app/logs tgbot-verify
+docker build -t unpacked-verify .
+docker run -d --name unpacked-verify --env-file .env -v $(pwd)/logs:/app/logs unpacked-verify
 ```
 
 ---
@@ -121,7 +122,7 @@ docker run -d --name tgbot-verify --env-file .env -v $(pwd)/logs:/app/logs tgbot
 /balance            # Check points balance
 /qd                 # Daily check-in (+1 point)
 /invite             # Generate invitation link (+2 points/person)
-/use <code>         # Redeem points with code
+/use <code>         # Redeem points with key
 /verify <link>      # Gemini One Pro verification
 /verify2 <link>     # ChatGPT Teacher K12 verification
 /verify3 <link>     # Spotify Student verification
@@ -137,31 +138,33 @@ docker run -d --name tgbot-verify --env-file .env -v $(pwd)/logs:/app/logs tgbot
 /block <user_id>                             # Block user
 /white <user_id>                             # Unblock user
 /blacklist                                   # View blacklist
-/genkey <code> <points> [times] [days]       # Generate redemption code
-/listkeys                                    # View redemption codes
+/genkey <code> <points> [times] [days]       # Generate redemption key
+/listkeys                                    # View redemption keys
 /broadcast <text>                            # Broadcast notification
 ```
 
 ### Verification Process
 
-1. Visit the service's verification page and start the verification flow
-2. Copy the full URL from browser address bar (including `verificationId`)
-3. Send to bot: `/verify3 https://services.sheerid.com/verify/xxx/?verificationId=yyy`
-4. Wait for processing — review usually completes within minutes
+1. Visit the target service's verification page and start the SheerID verification flow
+2. Copy the full URL containing `verificationId` from the browser address bar
+3. Send to the bot: `/verify3 https://services.sheerid.com/verify/xxx/?verificationId=yyy`
+4. Wait for automatic processing — review usually completes within minutes
 
 ---
 
 ## 📁 Project Structure
 
 ```
-tgbot-verify/
-├── bot.py                  # Main bot program
+unpacked-verify/
+├── bot.py                  # Main bot entrypoint
 ├── config.py               # Global configuration
 ├── database_mysql.py       # MySQL database management
 ├── env.example             # Environment variables template
 ├── requirements.txt        # Python dependencies
 ├── Dockerfile              # Docker configuration
 ├── docker-compose.yml      # Docker Compose configuration
+├── DEPLOY.md               # Chinese deployment guide
+├── DEPLOY_EN.md            # English deployment guide
 ├── handlers/               # Command handlers
 │   ├── user_commands.py
 │   ├── admin_commands.py
@@ -172,7 +175,8 @@ tgbot-verify/
 ├── youtube/                # YouTube Premium module
 ├── Boltnew/                # Bolt.new module
 ├── military/               # ChatGPT Military verification docs
-└── utils/                  # Utility functions
+├── oaiteam/                # OpenAI Team invite helper
+└── utils/                  # Utility helpers
     ├── messages.py
     ├── concurrency.py
     └── checks.py
@@ -192,7 +196,7 @@ tgbot-verify/
 | `MYSQL_USER` | ✅ | MySQL username |
 | `MYSQL_PASSWORD` | ✅ | MySQL password |
 | `MYSQL_DATABASE` | ✅ | Database name |
-| `CHANNEL_USERNAME` | ❌ | Channel username (default: pk_oa) |
+| `CHANNEL_USERNAME` | ❌ | Channel username |
 | `CHANNEL_URL` | ❌ | Channel link |
 | `MYSQL_PORT` | ❌ | MySQL port (default: 3306) |
 
@@ -200,8 +204,8 @@ tgbot-verify/
 
 If verification keeps failing, the `programId` is likely outdated. To update:
 
-1. Open the service's verification page, press F12 → Network tab
-2. Start verification, find the `https://services.sheerid.com/rest/v2/verification/` request
+1. Open the service's verification page and open DevTools (F12) → Network tab
+2. Start verification and locate the `https://services.sheerid.com/rest/v2/verification/` request
 3. Extract `programId` and update the corresponding module's `config.py`
 
 Files to update: `one/config.py` | `k12/config.py` | `spotify/config.py` | `youtube/config.py` | `Boltnew/config.py`
@@ -217,49 +221,21 @@ REGISTER_REWARD = 1    # Registration reward
 
 ---
 
-## 🤝 Contact & Collaboration
+## 🐛 Issues & Secondary Development
 
-- 📢 **Telegram Channel**: [@pk_oa](https://t.me/pk_oa)
-- 📧 **Email**: pastking69@gmail.com
-- 🐛 **Issues**: [GitHub Issues](https://github.com/PastKing/tgbot-verify/issues)
-
-Open to collaboration — feel free to reach out via the above channels.
+- Report bugs or suggestions via [GitHub Issues](https://github.com/amasun/unpacked-verify/issues)
+- Forks and customizations are welcome under the MIT License; please retain upstream repository links and author attribution
 
 ---
 
-## 🛠️ Contributing / Secondary Development
+## 🙏 Attribution & Acknowledgments
 
-Welcome to fork and build upon this project. Please:
-
-- Keep original repository link and author credits
-- Follow MIT License — derivative projects must also be open source
-- Free for personal use; commercial use is at your own risk
+- Forked from [PastKing/tgbot-verify](https://github.com/PastKing/tgbot-verify) by PastKing
+- Thanks to [@auto_sheerid_bot](https://t.me/auto_sheerid_bot) (GGBond) for the earlier codebase foundation
+- Thanks to all contributors to the upstream project
 
 ---
 
 ## 📜 License
 
 This project is licensed under the [MIT License](LICENSE).
-
----
-
-## 🙏 Acknowledgments
-
-- Thanks to [@auto_sheerid_bot](https://t.me/auto_sheerid_bot) GGBond for the legacy code foundation
-- Thanks to all developers who contributed to this project
-
----
-
-## 📊 Statistics
-
-[![Star History Chart](https://api.star-history.com/svg?repos=PastKing/tgbot-verify&type=Date)](https://star-history.com/#PastKing/tgbot-verify&Date)
-
----
-
-<p align="center">
-  <strong>⭐ If this project helps you, please give it a Star!</strong>
-</p>
-
-<p align="center">
-  Made with ❤️ by <a href="https://github.com/PastKing">PastKing</a>
-</p>
