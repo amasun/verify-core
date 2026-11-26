@@ -1,11 +1,11 @@
-# Unpacked Verify
+# Verify Core
 
-![Stars](https://img.shields.io/github/stars/amasun/unpacked-verify?style=social)
-![Forks](https://img.shields.io/github/forks/amasun/unpacked-verify?style=social)
-![Issues](https://img.shields.io/github/issues/amasun/unpacked-verify)
-![License](https://img.shields.io/github/license/amasun/unpacked-verify)
+![Stars](https://img.shields.io/github/stars/amasun/verify-core?style=social)
+![Forks](https://img.shields.io/github/forks/amasun/verify-core?style=social)
+![Issues](https://img.shields.io/github/issues/amasun/verify-core)
+![License](https://img.shields.io/github/license/amasun/verify-core)
 
-> 🔓 **Unpacked Verify**: Transparent, auditable, self-hosted SheerID automated verification Telegram bot — stripped of black-box wrappers.
+> 🔓 **Verify Core**: Transparent, auditable, self-hosted SheerID automated verification Telegram bot — stripped of black-box wrappers.
 
 [简体中文](README.md) | [繁體中文](README_TW.md) | English
 
@@ -13,7 +13,7 @@
 
 ## 📋 Overview
 
-**Unpacked Verify** is a self-hosted Python Telegram bot that unpacks and exposes the entire SheerID student/teacher identity verification workflow. Instead of relying on opaque black-box bots or closed wrappers, every stage—identity profile generation, verification document rendering (PNG/PDF), SheerID API submission, concurrency control, and user/points management—is open, inspectable, and customizable.
+**Verify Core** is a self-hosted Python Telegram bot that unpacks and exposes the entire SheerID student/teacher identity verification workflow. Instead of relying on opaque black-box bots or closed wrappers, every stage—identity profile generation, verification document rendering (PNG/PDF), SheerID API submission, concurrency control, and user/points management—is open, inspectable, and customizable.
 
 Deploy it on your own server or local machine to retain full control over configuration, data, and verification logic.
 
@@ -58,8 +58,8 @@ Deploy it on your own server or local machine to retain full control over config
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/amasun/unpacked-verify.git
-cd unpacked-verify
+git clone https://github.com/amasun/verify-core.git
+cd verify-core
 ```
 
 ### 2. Install Dependencies
@@ -106,8 +106,8 @@ docker-compose logs -f
 Manual build:
 
 ```bash
-docker build -t unpacked-verify .
-docker run -d --name unpacked-verify --env-file .env -v $(pwd)/logs:/app/logs unpacked-verify
+docker build -t verify-core .
+docker run -d --name verify-core --env-file .env -v $(pwd)/logs:/app/logs verify-core
 ```
 
 ---
@@ -155,7 +155,7 @@ docker run -d --name unpacked-verify --env-file .env -v $(pwd)/logs:/app/logs un
 ## 📁 Project Structure
 
 ```
-unpacked-verify/
+verify-core/
 ├── bot.py                  # Main bot entrypoint
 ├── config.py               # Global configuration
 ├── database_mysql.py       # MySQL database management
@@ -223,7 +223,7 @@ REGISTER_REWARD = 1    # Registration reward
 
 ## 🐛 Issues & Secondary Development
 
-- Report bugs or suggestions via [GitHub Issues](https://github.com/amasun/unpacked-verify/issues)
+- Report bugs or suggestions via [GitHub Issues](https://github.com/amasun/verify-core/issues)
 - Forks and customizations are welcome under the MIT License; please retain upstream repository links and author attribution
 
 ---

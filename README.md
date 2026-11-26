@@ -1,9 +1,9 @@
-# Unpacked Verify（脱壳后的认证）
+# Verify Core（脱壳后的认证）
 
-![Stars](https://img.shields.io/github/stars/amasun/unpacked-verify?style=social)
-![Forks](https://img.shields.io/github/forks/amasun/unpacked-verify?style=social)
-![Issues](https://img.shields.io/github/issues/amasun/unpacked-verify)
-![License](https://img.shields.io/github/license/amasun/unpacked-verify)
+![Stars](https://img.shields.io/github/stars/amasun/verify-core?style=social)
+![Forks](https://img.shields.io/github/forks/amasun/verify-core?style=social)
+![Issues](https://img.shields.io/github/issues/amasun/verify-core)
+![License](https://img.shields.io/github/license/amasun/verify-core)
 
 > 🔓 **脱壳后的认证**：剥离黑盒封装，透明、可审计、可自托管的多平台 SheerID 自动化身份认证 Telegram Bot
 
@@ -13,7 +13,7 @@
 
 ## 📋 项目简介
 
-**Unpacked Verify（脱壳后的认证）** 是一个基于 Python 的自托管 Telegram 机器人项目，旨在将原本封装在黑盒 Bot 或商业服务背后的 SheerID 学生/教师身份认证流程彻底“脱壳”——让身份信息构造、证明文档（PNG/PDF）生成、SheerID 接口提交、并发控制以及积分与用户管理等每一个环节都完全透明、可审查、可二次定制。
+**Verify Core（脱壳后的认证）** 是一个基于 Python 的自托管 Telegram 机器人项目，旨在将原本封装在黑盒 Bot 或商业服务背后的 SheerID 学生/教师身份认证流程彻底“脱壳”——让身份信息构造、证明文档（PNG/PDF）生成、SheerID 接口提交、并发控制以及积分与用户管理等每一个环节都完全透明、可审查、可二次定制。
 
 你可以直接将其部署在自己的服务器或本地环境中，独立掌控数据、配置与认证逻辑，无需依赖第三方黑盒服务。
 
@@ -58,8 +58,8 @@
 ### 1. 克隆项目
 
 ```bash
-git clone https://github.com/amasun/unpacked-verify.git
-cd unpacked-verify
+git clone https://github.com/amasun/verify-core.git
+cd verify-core
 ```
 
 ### 2. 安装依赖
@@ -106,8 +106,8 @@ docker-compose logs -f
 手动构建：
 
 ```bash
-docker build -t unpacked-verify .
-docker run -d --name unpacked-verify --env-file .env -v $(pwd)/logs:/app/logs unpacked-verify
+docker build -t verify-core .
+docker run -d --name verify-core --env-file .env -v $(pwd)/logs:/app/logs verify-core
 ```
 
 ---
@@ -155,7 +155,7 @@ docker run -d --name unpacked-verify --env-file .env -v $(pwd)/logs:/app/logs un
 ## 📁 项目结构
 
 ```
-unpacked-verify/
+verify-core/
 ├── bot.py                  # 机器人主程序
 ├── config.py               # 全局配置
 ├── database_mysql.py       # MySQL 数据库管理
@@ -223,7 +223,7 @@ REGISTER_REWARD = 1    # 注册奖励
 
 ## 🐛 问题反馈与二次开发
 
-- 问题反馈与建议请提交至：[GitHub Issues](https://github.com/amasun/unpacked-verify/issues)
+- 问题反馈与建议请提交至：[GitHub Issues](https://github.com/amasun/verify-core/issues)
 - 欢迎基于本项目进行学习研究与二次开发，请遵守 MIT 开源协议并保留上游作者与仓库署名
 
 ---
